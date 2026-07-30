@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Chronos: Swiggy Delivery Optimization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f9fafb; color: #111827; }
+        .phone-mockup {
+            width: 300px; height: 600px;
+            border: 8px solid #1f2937; border-radius: 36px;
+            overflow: hidden; position: relative; background: #fff;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .tablet-mockup {
+            width: 600px; height: 400px;
+            border: 12px solid #1f2937; border-radius: 24px;
+            overflow: hidden; position: relative; background: #fff;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .notch {
+            position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 120px; height: 24px; background: #1f2937;
+            border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; z-index: 10;
+        }
+        /* Custom scrollbar for mockups */
+        .mockup-content::-webkit-scrollbar { width: 4px; }
+        .mockup-content::-webkit-scrollbar-thumb { background-color: #d1d5db; border-radius: 4px; }
+        .map-bg { background: repeating-linear-gradient(45deg, #e5e7eb, #e5e7eb 10px, #f3f4f6 10px, #f3f4f6 20px); }
+    </style>
+</head>
+<body class="antialiased pb-20">
+
+    <!-- Header -->
+    <header class="bg-orange-500 text-white py-16 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-sm font-bold tracking-widest uppercase mb-2 text-orange-200">Software Engineering Portfolio Project</div>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Project Chronos</h1>
+            <p class="text-xl md:text-2xl font-light text-orange-100">Optimizing Last-Mile Logistics & ETA Accuracy for Swiggy</p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 mt-10">
+        
+        <!-- Executive Summary -->
+        <section class="mb-12 bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+            <h2 class="text-2xl font-bold border-b pb-2 mb-4">1. Executive Summary</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="font-semibold text-gray-700">Objective</h3>
+                    <p class="text-gray-600 mt-1">Reduce the average delivery deviation (Estimated Time of Arrival vs. Actual Time of Arrival) by 15% through intelligent, real-time logistics routing and predictive prep-time modeling.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-gray-700">Target Audience</h3>
+                    <p class="text-gray-600 mt-1"><strong>Primary:</strong> Delivery Partners (improving utilization rate).<br><strong>Secondary:</strong> End-customers (reducing cold food/late arrivals).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Statement -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold border-b pb-2 mb-4">2. The Problem Statement</h2>
+            <p class="text-gray-600 mb-6">Currently, food delivery platforms rely on static estimated prep times provided manually by restaurants (e.g., a default 15-minute timer) and basic proximity batching. This creates three critical friction points in the delivery pipeline:</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-red-50 p-5 rounded-xl border border-red-100">
+                    <h3 class="font-bold text-red-800 mb-2">1. The Premature Arrival</h3>
+                    <p class="text-sm text-red-700">Drivers are dispatched instantly, arriving while food is still cooking. Partners wait 10-15 minutes, losing earning potential and causing restaurant congestion.</p>
+                </div>
+                <div class="bg-orange-50 p-5 rounded-xl border border-orange-100">
+                    <h3 class="font-bold text-orange-800 mb-2">2. The Blind Batching</h3>
+                    <p class="text-sm text-orange-700">Algorithms assign two orders to one driver based purely on geographical proximity, ignoring if the second restaurant has a massive kitchen backlog.</p>
+                </div>
+                <div class="bg-yellow-50 p-5 rounded-xl border border-yellow-100">
+                    <h3 class="font-bold text-yellow-800 mb-2">3. The Last-Mile Maze</h3>
+                    <p class="text-sm text-yellow-700">GPS drops drivers at the center of large apartment complexes. Time is wasted navigating massive layouts or calling the customer to find the exact gate.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Solutions -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold border-b pb-2 mb-6">3. Proposed Features & Technical Specifications</h2>
+            
+            <div class="mb-8">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">HERO FEATURE</span>
+                    <h3 class="text-xl font-bold text-gray-800">Dynamic Prep-Time Engine (ML Model)</h3>
+                </div>
+                <p class="text-gray-600 mb-4">Replaces manual 15-minute timers. A machine learning model calculates a dynamic ETA for order handoff. Driver dispatch is delayed until $T = \text{Predicted Prep Time} - \text{Driver Travel Time}$.</p>
+                
+                <div class="bg-gray-50 rounded-lg p-4 border text-sm">
+                    <h4 class="font-bold mb-2 text-gray-700">Data Inputs for ML Model:</h4>
+                    <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                        <li><strong>Order Complexity:</strong> Item count, item type vectors, customization flags.</li>
+                        <li><strong>Live Kitchen Load:</strong> Active unfulfilled orders at that specific restaurant in the last 20 minutes.</li>
+                        <li><strong>Historical Baseline:</strong> Average prep time for the specific merchant on `DayOfWeek` at `HourOfDay` over a 30-day rolling window.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="bg-gray-200 text-gray-700 text-xs font-bold px-3 py-1 rounded-full">HALO A</span>
+                        <h3 class="text-lg font-bold text-gray-800">Prep-Aware Smart Batching</h3>
+                    </div>
+                    <p class="text-sm text-gray-600">The routing algorithm queries the ML Engine. It only assigns a batched order if the predicted prep time of Order B aligns perfectly with the driver's arrival time after picking up Order A.</p>
+                </div>
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="bg-gray-200 text-gray-700 text-xs font-bold px-3 py-1 rounded-full">HALO B</span>
+                        <h3 class="text-lg font-bold text-gray-800">100m Micro-Navigation</h3>
+                    </div>
+                    <p class="text-sm text-gray-600">Customers pin their exact entrance and upload a photo. When a driver breaches a 100-meter geofence, the app overrides standard maps with localized, picture-in-picture micro-navigation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- System Architecture -->
+        <section class="mb-16 bg-slate-900 text-white p-8 rounded-2xl shadow-xl">
+            <h2 class="text-2xl font-bold border-b border-slate-700 pb-2 mb-6">4. System Architecture & Data Flow</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-orange-400 mb-2">Microservices Design</h3>
+                <ul class="space-y-3 text-sm text-slate-300">
+                    <li><span class="font-bold text-white">Order Management Service (OMS):</span> Central state machine managing (Received -> Prepping -> Dispatched -> Delivered).</li>
+                    <li><span class="font-bold text-white">ML Prep-Time Engine:</span> Python/TensorFlow service providing real-time inference on `prep_duration`.</li>
+                    <li><span class="font-bold text-white">Geospatial Routing Service:</span> Uses Redis for fast spatial queries to calculate driver ETAs and batching feasibility.</li>
+                </ul>
+            </div>
+
+            <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 font-mono text-xs overflow-x-auto">
+                <div class="text-orange-300 mb-2">// Database Schema Excerpts (PostgreSQL / PostGIS)</div>
+                <div class="text-green-400">TABLE</div> <div class="text-white">restaurant_telemetry {</div>
+                <div class="pl-4 text-slate-400">restaurant_id <span class="text-blue-300">UUID</span>,</div>
+                <div class="pl-4 text-slate-400">active_order_count <span class="text-blue-300">INT</span>,</div>
+                <div class="pl-4 text-slate-400">avg_prep_last_hour <span class="text-blue-300">FLOAT</span>,</div>
+                <div class="pl-4 text-slate-400">timestamp <span class="text-blue-300">TIMESTAMP</span></div>
+                <div class="text-white">}</div>
+                <br>
+                <div class="text-green-400">TABLE</div> <div class="text-white">customer_micro_nav {</div>
+                <div class="pl-4 text-slate-400">user_id <span class="text-blue-300">UUID</span>,</div>
+                <div class="pl-4 text-slate-400">exact_entrance_geom <span class="text-blue-300">GEOMETRY(Point, 4326)</span>,</div>
+                <div class="pl-4 text-slate-400">landmark_photo_url <span class="text-blue-300">VARCHAR</span></div>
+                <div class="text-white">}</div>
+            </div>
+        </section>
+
+        <!-- Wireframes Section -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold border-b pb-2 mb-8">5. UI / UX Wireframes</h2>
+            <p class="text-gray-600 mb-8">Translating the backend logic into tangible user interfaces for the Customer, Restaurant, and Delivery Partner.</p>
+
+            <div class="flex flex-wrap justify-center gap-12">
+                
+                <!-- Screen 1: Customer Checkout -->
+                <div class="flex flex-col items-center">
+                    <div class="phone-mockup bg-gray-50 flex flex-col">
+                        <div class="notch"></div>
+                        <div class="h-16 bg-white border-b flex items-end justify-center pb-3 font-semibold">Checkout</div>
+                        <div class="mockup-content flex-1 overflow-y-auto p-4">
+                            <div class="bg-white p-3 rounded-xl shadow-sm mb-4">
+                                <div class="font-bold text-sm">Order Total</div>
+                                <div class="text-xl font-extrabold text-orange-500">₹340.00</div>
+                            </div>
+                            
+                            <!-- New Feature UI -->
+                            <div class="bg-orange-50 border border-orange-200 rounded-xl p-3 mb-4">
+                                <div class="text-xs font-bold text-orange-800 uppercase tracking-wide mb-1">New: Micro-Nav</div>
+                                <div class="text-sm font-semibold mb-2">Help the driver find you</div>
+                                <div class="w-full h-24 bg-gray-200 rounded-lg mb-2 relative overflow-hidden flex items-center justify-center">
+                                    <span class="text-xs text-gray-500">Map Interface</span>
+                                    <div class="absolute w-4 h-4 bg-orange-500 rounded-full border-2 border-white shadow-md"></div>
+                                </div>
+                                <button class="w-full bg-white border border-gray-300 text-gray-700 text-xs font-semibold py-2 rounded-lg shadow-sm flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    Upload Gate Photo
+                                </button>
+                            </div>
+                            <button class="w-full bg-orange-500 text-white font-bold py-3 rounded-xl shadow-lg mt-auto">Place Order</button>
+                        </div>
+                    </div>
+                    <p class="mt-4 font-semibold text-center text-gray-700 max-w-[300px]">Screen 1: Customer App<br><span class="text-sm font-normal text-gray-500">Collecting exact pin and photo data for the Last-Mile service.</span></p>
+                </div>
+
+                <!-- Screen 2: Driver Batching -->
+                <div class="flex flex-col items-center">
+                    <div class="phone-mockup bg-gray-50 flex flex-col">
+                        <div class="notch"></div>
+                        <div class="mockup-content flex-1 relative map-bg">
+                            <!-- Map Route simulation -->
+                            <div class="absolute top-20 left-10 w-4 h-4 bg-blue-500 rounded-full"></div>
+                            <div class="absolute top-40 left-32 w-4 h-4 bg-red-500 rounded-full"></div>
+                            <svg class="absolute top-0 left-0 w-full h-full" style="z-index: 0;">
+                                <path d="M50,90 Q100,160 140,170" fill="none" stroke="#3b82f6" stroke-width="4" stroke-dasharray="5,5"/>
+                            </svg>
+                            
+                            <!-- Batching Popup -->
+                            <div class="absolute bottom-4 left-4 right-4 bg-white rounded-2xl shadow-2xl p-4 border border-gray-100 z-10">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wide">Smart Batch Match</div>
+                                </div>
+                                <h4 class="font-bold text-gray-900 mb-1">Add +1 Order on your route</h4>
+                                <p class="text-xs text-gray-500 mb-3">Restaurant B is directly on the way to your current drop-off.</p>
+                                
+                                <div class="bg-gray-50 p-2 rounded-lg flex justify-between items-center mb-3 border">
+                                    <span class="text-xs font-semibold text-gray-600">Added Wait Time:</span>
+                                    <span class="text-sm font-bold text-green-600">0 mins</span>
+                                </div>
+                                
+                                <div class="flex gap-2">
+                                    <button class="flex-1 bg-gray-100 text-gray-700 text-sm font-semibold py-2 rounded-lg">Decline</button>
+                                    <button class="flex-1 bg-black text-white text-sm font-semibold py-2 rounded-lg">Accept (+₹40)</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="mt-4 font-semibold text-center text-gray-700 max-w-[300px]">Screen 2: Driver App<br><span class="text-sm font-normal text-gray-500">Smart Batching ensures 0 min wait time based on ML predictions.</span></p>
+                </div>
+
+                <!-- Screen 3: Driver Last-Mile -->
+                <div class="flex flex-col items-center">
+                    <div class="phone-mockup bg-gray-50 flex flex-col">
+                        <div class="notch"></div>
+                        <div class="mockup-content flex-1 relative map-bg">
+                            <!-- Geofence simulation -->
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-orange-500 opacity-20 rounded-full"></div>
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-orange-600 rounded-full border-2 border-white"></div>
+                            
+                            <!-- Micro-Nav Popup -->
+                            <div class="absolute bottom-6 left-4 right-4 bg-slate-900 text-white rounded-2xl shadow-2xl p-1 overflow-hidden z-10">
+                                <div class="bg-slate-800 rounded-xl p-3 flex gap-3 items-center">
+                                    <div class="w-16 h-16 bg-gray-300 rounded-lg shrink-0 flex items-center justify-center overflow-hidden relative">
+                                        <div class="absolute inset-0 bg-gradient-to-tr from-gray-400 to-gray-200"></div>
+                                        <span class="text-[8px] font-bold text-gray-600 relative z-10 text-center">Gate<br>Photo</span>
+                                    </div>
+                                    <div>
+                                        <div class="text-orange-400 text-[10px] font-bold uppercase tracking-wider mb-1">100m away</div>
+                                        <h4 class="font-bold text-sm leading-tight">Turn left immediately after passing this main gate.</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="mt-4 font-semibold text-center text-gray-700 max-w-[300px]">Screen 3: Micro-Navigation<br><span class="text-sm font-normal text-gray-500">Geofence triggers the customer's uploaded data for the last 100 meters.</span></p>
+                </div>
+
+                <!-- Screen 4: Restaurant POS Tablet -->
+                <div class="flex flex-col items-center w-full mt-8">
+                    <div class="tablet-mockup flex">
+                        <div class="w-1/4 bg-gray-900 text-white p-4 flex flex-col">
+                            <div class="font-bold text-xl mb-8">Swiggy POS</div>
+                            <div class="bg-gray-800 p-2 rounded text-sm mb-2 font-medium">Active Orders (4)</div>
+                            <div class="text-gray-400 p-2 text-sm">Past Orders</div>
+                            <div class="text-gray-400 p-2 text-sm">Menu Settings</div>
+                        </div>
+                        <div class="w-3/4 bg-gray-50 p-6 overflow-y-auto">
+                            <h2 class="text-xl font-bold mb-4">Prep Queue</h2>
+                            
+                            <!-- Order Card -->
+                            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 mb-4 relative overflow-hidden">
+                                <div class="absolute top-0 left-0 w-2 h-full bg-orange-500"></div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h3 class="font-bold text-lg">Order #4024</h3>
+                                        <p class="text-gray-500 text-sm">3 Items • Placed 2 mins ago</p>
+                                    </div>
+                                    <!-- ML Badge -->
+                                    <div class="bg-green-50 border border-green-200 p-2 rounded-lg text-right">
+                                        <div class="text-xs font-bold text-green-700 uppercase tracking-wide">AI Predicted Prep Time</div>
+                                        <div class="text-xl font-black text-green-600">12 mins</div>
+                                    </div>
+                                </div>
+                                <div class="border-t pt-3 flex justify-between items-center">
+                                    <div class="text-sm font-medium text-gray-600 flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-blue-500"></span> Driver dispatched. Arriving in exactly 12 mins.
+                                    </div>
+                                    <button class="bg-gray-100 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold hover:bg-gray-200 transition">Mark Ready</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <p class="mt-4 font-semibold text-center text-gray-700">Screen 4: Restaurant POS (Tablet)<br><span class="text-sm font-normal text-gray-500">The Hero Feature: Visualizing the Dynamic ML Prep-Time Engine in action.</span></p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 text-gray-400 py-8 text-center text-sm mt-20">
+        <p>Project Chronos — Software Engineering Portfolio Project</p>
+    </footer>
+
+</body>
+</html>
